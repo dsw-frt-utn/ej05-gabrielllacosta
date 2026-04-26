@@ -54,10 +54,17 @@ public class Persistencia
         return Vehiculos.Find(v => v.GetPatente() == patente);
     }
 
+
     public static void InicializarDatos()
     {
+        if (Vehiculos.Count > 0 || Sucursales.Count > 0 || Responsables.Count > 0)
+        {
+            return;
+        }
+
         InicializarResponsables();
         InicializarSucursales();
         InicializarVehiculos();
     }
+
 }
